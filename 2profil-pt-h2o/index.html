@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PT H₂O · Profil Perusahaan dan Portofolio Proyek</title>
+<meta name="claude:search" content="Company profile page for a fictional hydro-oceanography consultant: project portfolio cards with status filters, a project timeline, services and a three-person team section. Ocean-blue gradient header with waves on a light page, like a consultancy website with a portfolio dashboard.">
+<meta name="description" content="Profil PT H2O, konsultan hidrografi, hidrodinamika dan oseanografi: daftar proyek, layanan, dan tim. Tugas Besar OS3013 Kelompok K01-21.">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f1f5fb,#07111f);--panel:light-dark(#ffffff,#0d1b2e);--line:light-dark(#d8e2ef,#1d2f48);
+--ink:light-dark(#0c1b33,#e4ecf7);--muted:light-dark(#566884,#94a7c3);
+--brand:#1557b0;--brl:light-dark(#1557b0,#6fa8ee);--brand2:#0a2350;
+--ok:light-dark(#1b8a5e,#3cc28a);--warn:light-dark(#b97800,#f2b632);--info:light-dark(#2f6fb0,#7fb2ea);
+--okbg:light-dark(#e3f4ec,#0f3326);--warnbg:light-dark(#fbf0d6,#3a2e0e);--infobg:light-dark(#e2edf8,#13283f);
+--track:light-dark(#e4ebf5,#172a44)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--brl)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(3vw,14px)}
+.top{position:relative;color:#eef4ff;background:radial-gradient(ellipse 60% 80% at 85% 10%,rgba(120,190,255,.35),transparent 70%),linear-gradient(165deg,#0a2350 0%,#0f4592 55%,#1d78c2 100%);padding-bottom:70px}
+.waves{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:90px;display:block}
+.nav{position:sticky;top:0;z-index:5;background:var(--brand2);border-bottom:1px solid rgba(255,255,255,.12)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding:10px 0}
+.logo{height:48px;background:#fff;border-radius:12px;padding:5px 9px;display:grid;place-items:center;flex:none}.logo img{height:38px;width:auto;display:block}
+.co b{display:block;font-size:15px;color:#fff}.co span{font-size:13px;color:#b7cdf0}
+.links{margin-left:auto;display:flex;flex-wrap:wrap;gap:4px}
+.links a{color:#eef4ff;text-decoration:none;font-size:14px;padding:8px 11px;border-radius:8px}
+.links a:hover{background:rgba(255,255,255,.12)}
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:center;padding:34px 0 34px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.links{margin-left:0}.hero .heroimg{display:none}.nav{position:static}}
+@media(max-width:600px){.gantt{grid-template-columns:minmax(0,8.5em) minmax(0,1fr)}.plist{grid-template-columns:minmax(0,1fr)}}
+.hero small{color:#b7cdf0;font-size:14px;letter-spacing:.04em;text-transform:uppercase}
+h1{font-size:clamp(28px,3.8vw,44px);line-height:1.08;margin:8px 0 14px;text-wrap:balance;font-weight:800}
+.lead{color:#d6e4fa;max-width:58ch;margin:0 0 18px}
+.heroimg{background:#fff;border-radius:18px;padding:18px;display:grid;place-items:center}.heroimg img{width:100%;max-width:340px;height:auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi{background:rgba(255,255,255,.1);backdrop-filter:blur(2px);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px}
+.kpi span{font-size:13px;color:#b7cdf0}.kpi b{display:block;font-size:26px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}.kpi i{font-style:normal;font-size:13px;color:#d6e4fa}
+main{padding:0 0 40px;margin-top:-30px;position:relative;display:grid;gap:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+h2{font-size:22px;margin:0 0 2px;line-height:1.25}
+h3{font-size:17px;margin:0;line-height:1.3}
+.sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+.seg{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:3px;flex-wrap:wrap;margin-bottom:14px}
+.seg button{font:inherit;font-size:14px;border:0;background:none;color:var(--ink);padding:7px 12px;border-radius:7px;cursor:pointer;min-height:36px}
+.seg button[aria-pressed=true]{background:var(--brand);color:#fff}
+button:focus-visible,a:focus-visible{outline:2px solid #f29b38;outline-offset:2px}
+.chip{display:inline-block;font-size:12px;font-weight:600;border-radius:99px;padding:3px 9px;white-space:nowrap}
+.chip.run{background:var(--warnbg);color:var(--warn)}.chip.done{background:var(--okbg);color:var(--ok)}.chip.prep{background:var(--infobg);color:var(--info)}
+.chip.fic{background:var(--track);color:var(--muted);font-weight:500}
+.chip.main{background:var(--brand);color:#fff}
+/* project list */
+.plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.proj{border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;background:var(--panel)}
+.proj.feat{grid-column:1/-1;border:2px solid var(--brl);display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:10px 24px}
+@media(max-width:760px){.proj.feat{grid-template-columns:minmax(0,1fr)}}
+.proj .chips{display:flex;flex-wrap:wrap;gap:6px}
+.proj p{margin:0;font-size:14px;color:var(--muted)}
+.dl{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:4px 10px;font-size:14px;margin:0}.dl dt{color:var(--muted)}.dl dd{margin:0}
+.prog{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);margin-top:auto}
+.prog .tr{flex:1;height:8px;background:var(--track);border-radius:99px;overflow:hidden}.prog .tr i{display:block;height:100%;background:var(--brl);border-radius:99px}
+.prog b{color:var(--ink);font-variant-numeric:tabular-nums;width:3.2em;text-align:right}
+.btn{display:inline-flex;align-items:center;gap:6px;background:var(--brand);color:#fff;text-decoration:none;border-radius:10px;padding:9px 14px;font-size:14px;font-weight:600;width:max-content}
+.ms{list-style:none;margin:0;padding:0;font-size:14px}.ms li{display:grid;grid-template-columns:4.2em minmax(0,1fr) auto;gap:10px;padding:6px 0;border-top:1px solid var(--line);align-items:center}.ms li:first-child{border-top:0}.ms b{font-variant-numeric:tabular-nums}
+/* overview */
+.g2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px}
+@media(max-width:960px){.g2{grid-template-columns:minmax(0,1fr)}}
+.gantt{display:grid;grid-template-columns:minmax(120px,19em) minmax(0,1fr);gap:6px 12px;font-size:13px;align-items:center}
+.gantt .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gantt .ln{position:relative;height:18px;background:var(--track);border-radius:5px}
+.gantt .ln i{position:absolute;top:0;bottom:0;border-radius:5px}
+.gantt .ax{position:relative;height:18px;color:var(--muted);font-size:12px}.gantt .ax span{position:absolute;transform:translateX(-50%)}
+.gantt .now{position:absolute;top:-4px;bottom:-4px;width:2px;background:#f29b38}
+.leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin-top:12px}.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+.bars{display:grid;gap:10px;font-size:14px}
+.bars .row{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 2.6em;gap:10px;align-items:center}
+.bars .tr{height:14px;background:var(--track);border-radius:4px;overflow:hidden}.bars .tr i{display:block;height:100%;background:var(--brl)}
+.bars b{text-align:right;font-variant-numeric:tabular-nums}
+/* services */
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.svc div{border-top:3px solid var(--brl);padding-top:10px}
+.svc p{margin:4px 0 0;font-size:14px;color:var(--muted)}
+/* team */
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:700px){.team{grid-template-columns:minmax(0,1fr)}}
+.mem{text-align:center;border:1px solid var(--line);border-radius:16px;padding:18px 14px;background:var(--panel)}
+.mem.lead2{border:2px solid var(--brl)}
+.mem img{width:150px;height:150px;object-fit:cover;object-position:50% 20%;border-radius:50%;background:#fff;border:4px solid var(--bg);box-shadow:0 0 0 2px var(--brl)}
+.mem h3{margin-top:12px}.mem .role{color:var(--brl);font-weight:600;font-size:14px;margin:2px 0}.mem .nim{color:var(--muted);font-size:13px;margin:0}
+.mem ul{list-style:none;margin:10px 0 0;padding:0;font-size:13px;color:var(--muted)}
+.foot{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:18px 28px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}.foot img{height:96px;width:auto;background:#fff;border-radius:10px;padding:6px}
+@media(max-width:760px){.foot{grid-template-columns:minmax(0,1fr)}}
+footer{padding:0 0 40px;color:var(--muted);font-size:13px}
+.empty{color:var(--muted);font-size:14px;padding:8px 0}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Navigasi utama">
+ <div class="wrap bar">
+  <div class="logo"><img src="assets/img/logo-h2o-ikon.png" alt="Logo PT H₂O"></div>
+  <div class="co"><b>PT H₂O</b><span>Hydrography, Hydrodynamics &amp; Oceanography Consultant</span></div>
+  <div class="links"><a href="#proyek">Proyek</a><a href="#ringkasan">Ringkasan</a><a href="#layanan">Layanan</a><a href="#tim">Tim</a><a href="#kontak">Kontak</a></div>
+ </div>
+</nav>
+<header class="top">
+ <div class="wrap hero">
+  <div>
+   <small>Profil perusahaan · Desember 2026</small>
+   <h1>Kami memodelkan laut, agar pesisir tetap layak untuk hidup dan usaha</h1>
+   <p class="lead">PT H₂O adalah konsultan hidro-oseanografi yang mengerjakan survei, pemodelan hidrodinamika dan kualitas air, serta kajian teknis lingkungan pesisir. Fokus kami: buangan ke laut yang aman, terukur, dan memenuhi baku mutu.</p>
+   <div class="kpis" id="kpis"></div>
+  </div>
+  <div class="heroimg"><img src="assets/img/logo-h2o.png" alt="Logo PT H₂O"></div>
+ </div>
+ <svg class="waves" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C240 80 480 0 720 30 S1200 70 1440 25 V90 H0Z" fill="rgba(255,255,255,.12)"/><path d="M0 60 C300 20 520 90 820 55 S1260 30 1440 60 V90 H0Z" fill="var(--bg)"/></svg>
+</header>
+
+<main class="wrap">
+ <section class="card" id="proyek">
+  <h2>Proyek yang kami terima</h2>
+  <p class="sub">Proyek utama adalah tugas Pertek Karawang. Proyek lain bertanda <span class="chip fic">Ilustrasi</span> adalah contoh fiktif untuk simulasi portofolio.</p>
+  <div class="seg" id="flt" role="group" aria-label="Saring status proyek"></div>
+  <div class="plist" id="plist"></div>
+ </section>
+
+ <div class="g2" id="ringkasan">
+  <section class="card">
+   <h2>Lini waktu proyek</h2>
+   <p class="sub">Jadwal kontrak 2026–2027. Garis oranye = hari ini.</p>
+   <div class="gantt" id="gantt"></div>
+   <div class="leg"><span><i style="background:var(--ok)"></i>Selesai</span><span><i style="background:var(--warn)"></i>Berjalan</span><span><i style="background:var(--info)"></i>Persiapan</span></div>
+  </section>
+  <section class="card">
+   <h2>Proyek per bidang layanan</h2>
+   <p class="sub">Jumlah proyek; satu proyek bisa mencakup lebih dari satu bidang.</p>
+   <div class="bars" id="bars"></div>
+  </section>
+ </div>
+
+ <section class="card" id="layanan">
+  <h2>Bidang layanan</h2>
+  <p class="sub">Dari pengukuran lapangan sampai dokumen yang siap dinilai instansi lingkungan.</p>
+  <div class="svc">
+   <div><h3>Survei hidro-oseanografi</h3><p>Batimetri, pasang surut, arus (ADCP), gelombang, dan sampling kualitas air serta sedimen.</p></div>
+   <div><h3>Pemodelan numerik</h3><p>Hidrodinamika dan sebaran limbah (Delft3D FM, MIKE 21), kalibrasi dan validasi dengan data lapangan.</p></div>
+   <div><h3>Kajian teknis lingkungan</h3><p>Persetujuan Teknis (Pertek) baku mutu air limbah, penetapan zona campuran, dan rencana pemantauan.</p></div>
+   <div><h3>Sistem pemantauan</h3><p>Dashboard kualitas air, sensor daring, dan peringatan dini untuk pengelola dan DLH.</p></div>
+  </div>
+ </section>
+
+ <section class="card" id="tim">
+  <h2>Tim kami</h2>
+  <p class="sub">Tenaga ahli PT H₂O, Kelompok K01-21 OS3013 Pengantar Pemodelan Lingkungan Laut.</p>
+  <div class="team">
+   <article class="mem">
+    <img src="assets/img/tim/raihan.jpg" alt="Foto Muhammad Raihan Akbar">
+    <h3>Muhammad Raihan Akbar</h3>
+    <p class="role">Ahli Pemodelan Numerik</p>
+    <p class="nim">NIM 12923105</p>
+    <ul><li>Setup mesh dan model Delft3D FM</li><li>Kalibrasi dan skenario sebaran</li></ul>
+   </article>
+   <article class="mem lead2">
+    <img src="assets/img/tim/jabat.jpg" alt="Foto Jabat Hardipa Berutu">
+    <h3>Jabat Hardipa Berutu</h3>
+    <p class="role">Ketua Tim · Ahli Hidro-Oseanografi</p>
+    <p class="nim">NIM 12923110</p>
+    <ul><li>Koordinasi proyek dan klien</li><li>Survei pasut, arus, dan batimetri</li></ul>
+   </article>
+   <article class="mem">
+    <img src="assets/img/tim/cattleya.jpg" alt="Foto Cattleya Shelfarasqy V. P.">
+    <h3>Cattleya Shelfarasqy V. P.</h3>
+    <p class="role">Ahli Kualitas Air dan Lingkungan</p>
+    <p class="nim">NIM 12923111</p>
+    <ul><li>Baku mutu dan analisis laboratorium</li><li>Rencana pengelolaan dan pemantauan</li></ul>
+   </article>
+  </div>
+ </section>
+</main>
+
+<footer class="wrap" id="kontak">
+ <div class="foot">
+  <img src="assets/img/logo-h2o.png" alt="Logo PT H₂O">
+  <div><b>PT H₂O</b><br>Hydrography, Hydrodynamics &amp; Oceanography Consultant<br>Jl. Ganesa No. 10, Bandung 40132<br>Telp. 081234567890 · <a href="mailto:hho@h2o.com">hho@h2o.com</a></div>
+  <div><img src="assets/img/logo-kkp.png" alt="Logo Kementerian Kelautan dan Perikanan" style="height:72px;float:left;margin-right:12px">Klien proyek utama: Kementerian Kelautan dan Perikanan c.q. Ditjen Perikanan Budidaya</div>
+ </div>
+ <p>PT H₂O adalah perusahaan fiktif untuk tugas kuliah. Proyek bertanda "Ilustrasi" beserta klien, nilai kontrak, dan progresnya adalah contoh simulasi, bukan pekerjaan nyata. Nilai proyek utama (Rp888 juta, 16 minggu) adalah asumsi proposal.</p>
+ <p>© 2026 PT H₂O · Tugas Besar OS3013 Pengantar Pemodelan Lingkungan Laut, Kelompok K01-21</p>
+</footer>
+
+<script>
+{
+const P=[
+ {id:1,main:true,st:"run",prog:35,t:"Kajian Teknis Pertek Pemenuhan Baku Mutu Air Limbah, Revitalisasi Tambak Modern Karawang",
+  cl:"Kementerian Kelautan dan Perikanan c.q. Ditjen Perikanan Budidaya",loc:"Muara Ciparage (Kec. Tempuran) dan Muara Cilamaya (Kec. Cilamaya Wetan), Kab. Karawang",
+  val:888,s:"2026-12-01",e:"2027-03-22",bid:["Survei","Pemodelan","Kajian teknis","Pemantauan"],
+  d:"Pemodelan hidrodinamika dan sebaran limbah buangan tambak nila salin (±550 ha, dua kluster) dengan Delft3D FM untuk dokumen Persetujuan Teknis, termasuk zona campuran dan rencana pemantauan."},
+ {id:2,st:"done",prog:100,t:"Survei Batimetri dan Pasang Surut Alur Muara",cl:"Dinas Kelautan dan Perikanan Provinsi (ilustrasi)",loc:"Pesisir Subang, Jawa Barat",val:320,s:"2026-02-02",e:"2026-04-30",bid:["Survei"],
+  d:"Pemeruman single-beam, pengamatan pasut 30 hari, dan peta alur untuk pengerukan kolam pelabuhan perikanan."},
+ {id:3,st:"done",prog:100,t:"Pemodelan Sedimentasi dan Perubahan Garis Pantai",cl:"Balai Wilayah Sungai (ilustrasi)",loc:"Muara Citarum, Kab. Bekasi",val:540,s:"2026-03-16",e:"2026-08-14",bid:["Survei","Pemodelan"],
+  d:"Model transpor sedimen dan morfologi 10 tahun untuk menilai opsi jeti dan normalisasi muara."},
+ {id:4,st:"run",prog:60,t:"Kajian Dispersi Air Bahang Kanal Pendingin",cl:"Pengelola pembangkit listrik (ilustrasi)",loc:"Pesisir Indramayu, Jawa Barat",val:760,s:"2026-08-03",e:"2027-01-29",bid:["Pemodelan","Kajian teknis","Pemantauan"],
+  d:"Simulasi sebaran suhu buangan air pendingin terhadap baku mutu ΔT dan desain titik pantau."},
+ {id:5,st:"done",prog:100,t:"Pemetaan Genangan Rob dan Skenario Kenaikan Muka Laut",cl:"Bappeda Kota (ilustrasi)",loc:"Pesisir Kota Semarang, Jawa Tengah",val:410,s:"2026-05-04",e:"2026-09-30",bid:["Pemodelan","Kajian teknis"],
+  d:"Peta bahaya rob untuk periode ulang 2–50 tahun dengan skenario subsidensi dan kenaikan muka laut."},
+ {id:6,st:"prep",prog:5,t:"Desain Outfall IPAL Kawasan Industri Pengolahan Ikan",cl:"Pengelola kawasan industri (ilustrasi)",loc:"Pesisir Kab. Cirebon, Jawa Barat",val:650,s:"2027-01-11",e:"2027-05-28",bid:["Survei","Pemodelan","Kajian teknis"],
+  d:"Penentuan lokasi dan panjang pipa outfall berdasarkan model pengenceran dekat dan jauh."}
+];
+const ST={run:"Berjalan",done:"Selesai",prep:"Persiapan"};
+const COL={run:"var(--warn)",done:"var(--ok)",prep:"var(--info)"};
+const BLN=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+const D=s=>new Date(s+"T00:00:00");
+const fd=s=>{const d=D(s);return d.getDate()+" "+BLN[d.getMonth()]+" "+d.getFullYear()};
+const rp=v=>"Rp"+(v>=1000?(v/1000).toLocaleString("id-ID",{maximumFractionDigits:2})+" M":v.toLocaleString("id-ID")+" jt");
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+// KPI
+const tot=P.reduce((a,p)=>a+p.val,0);
+const k=[["Proyek diterima",P.length,"sejak 2026"],["Sedang berjalan",P.filter(p=>p.st==="run").length,"termasuk Pertek Karawang"],["Selesai",P.filter(p=>p.st==="done").length,"100 % serah terima"],["Nilai kontrak",rp(tot),"total, termasuk ilustrasi"]];
+document.getElementById("kpis").innerHTML=k.map(([a,b,c])=>`<div class="kpi"><span>${a}</span><b>${b}</b><i>${c}</i></div>`).join("");
+
+// filter + list
+let f="all";
+const F=[["all","Semua"],["run","Berjalan"],["done","Selesai"],["prep","Persiapan"]];
+const flt=document.getElementById("flt");
+function card(p){
+ const chips=(p.main?'<span class="chip main">Proyek utama</span>':'<span class="chip fic">Ilustrasi</span>')+`<span class="chip ${p.st}">${ST[p.st]}</span>`;
+ const dl=`<dl class="dl"><dt>Klien</dt><dd>${esc(p.cl)}</dd><dt>Lokasi</dt><dd>${esc(p.loc)}</dd><dt>Periode</dt><dd>${fd(p.s)} – ${fd(p.e)}</dd><dt>Nilai</dt><dd>${rp(p.val)}${p.main?" (asumsi proposal)":""}</dd><dt>Bidang</dt><dd>${p.bid.join(", ")}</dd></dl>`;
+ const pr=`<div class="prog" aria-label="Progres ${p.prog} persen"><span>Progres</span><span class="tr"><i style="width:${p.prog}%"></i></span><b>${p.prog} %</b></div>`;
+ if(p.main) return `<article class="proj feat"><div style="display:flex;flex-direction:column;gap:8px"><div class="chips">${chips}</div><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p>${dl}</div>
+  <div style="display:flex;flex-direction:column;gap:10px"><span class="sub" style="margin:0">Tahapan kajian (16 minggu)</span>
+  <ul class="ms"><li><b>Mg 2</b><span>Laporan Pendahuluan</span><span class="chip done">Selesai</span></li><li><b>Mg 9</b><span>Survei dan kalibrasi model</span><span class="chip run">Berjalan</span></li><li><b>Mg 14</b><span>Draf Kajian Teknis</span><span class="sub" style="margin:0">Terjadwal</span></li><li><b>Mg 16</b><span>Kajian final, presentasi ke DLH</span><span class="sub" style="margin:0">Terjadwal</span></li></ul>
+  ${pr}<a class="btn" href="https://jabathardipa.github.io/Tugas-Besar-PPLL/dashboard-tambak-karawang/dashboard-tambak-karawang/" target="_blank" rel="noopener">Buka dashboard pemantauan ↗</a></div></article>`;
+ return `<article class="proj"><div class="chips">${chips}</div><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p>${dl}${pr}</article>`;
+}
+function draw(){
+ flt.innerHTML=F.map(([v,l])=>`<button aria-pressed="${f===v}" data-v="${v}">${l} (${v==="all"?P.length:P.filter(p=>p.st===v).length})</button>`).join("");
+ const L=P.filter(p=>f==="all"||p.st===f);
+ document.getElementById("plist").innerHTML=L.length?L.map(card).join(""):'<p class="empty">Tidak ada proyek dengan status ini.</p>';
+}
+flt.addEventListener("click",e=>{const b=e.target.closest("button");if(b){f=b.dataset.v;draw()}});
+draw();
+
+// gantt
+const t0=D("2026-01-01"),t1=D("2027-07-01"),span=t1-t0,pc=d=>((d-t0)/span*100).toFixed(2);
+const now=new Date();const nowp=now>=t0&&now<=t1?`<span class="now" style="left:${pc(now)}%"></span>`:"";
+let g="";
+for(const p of [...P].sort((a,b)=>D(a.s)-D(b.s))){
+ const short=p.t.split(",")[0];
+ g+=`<span class="nm" title="${esc(p.t)}">${p.main?"★ ":""}${esc(short)}</span><span class="ln"><i style="left:${pc(D(p.s))}%;width:${(pc(D(p.e))-pc(D(p.s))).toFixed(2)}%;background:${COL[p.st]}" title="${fd(p.s)} – ${fd(p.e)}"></i>${nowp}</span>`;
+}
+let ax="";for(const m of ["2026-01-01","2026-04-01","2026-07-01","2026-10-01","2027-01-01","2027-04-01"]){const d=D(m);ax+=`<span style="left:${pc(d)}%">${BLN[d.getMonth()]} ${String(d.getFullYear()).slice(2)}</span>`}
+g+=`<span></span><span class="ax">${ax}</span>`;
+document.getElementById("gantt").innerHTML=g;
+
+// bars by service
+const B=["Survei","Pemodelan","Kajian teknis","Pemantauan"];
+const cnt=B.map(b=>P.filter(p=>p.bid.includes(b)).length),mx=Math.max(...cnt);
+document.getElementById("bars").innerHTML=B.map((b,i)=>`<div class="row"><span>${b}</span><span class="tr"><i style="width:${cnt[i]/mx*100}%"></i></span><b>${cnt[i]}</b></div>`).join("");
+}
+</script>
+</body>
+</html>
