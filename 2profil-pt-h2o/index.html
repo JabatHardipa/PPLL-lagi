@@ -9,29 +9,35 @@
 <link rel="stylesheet" href="assets/fonts.css">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#eef4f3,#06171b);--panel:light-dark(#ffffff,#0c2328);--line:light-dark(#d5e2e0,#1c3a40);
---ink:light-dark(#0b2a30,#e2f0ee);--muted:light-dark(#587277,#8eaeb0);
---brand:#0d5f66;--brl:light-dark(#0d5f66,#4fc3c0);--brand2:light-dark(#0d5f66,#0b4a51);
+--bg:light-dark(#f1f5fb,#07111f);--panel:light-dark(#ffffff,#0d1b2e);--line:light-dark(#d8e2ef,#1d2f48);
+--ink:light-dark(#0c1b33,#e4ecf7);--muted:light-dark(#566884,#94a7c3);
+--brand:#1557b0;--brl:light-dark(#1557b0,#6fa8ee);--brand2:#0a2350;
 --ok:light-dark(#1b8a5e,#3cc28a);--warn:light-dark(#b97800,#f2b632);
 --okbg:light-dark(#e3f4ec,#0f3326);--warnbg:light-dark(#fbf0d6,#3a2e0e)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif}
 .wrap{max-width:1180px;margin:0 auto;padding:0 max(3vw,14px)}
-.top{background:var(--brand2);color:#eaf7f5}
+.navbar{position:sticky;top:0;z-index:5;background:#0a2350;border-bottom:1px solid rgba(255,255,255,.12);color:#eef4ff}
+html{scroll-padding-top:76px}
+.top{position:relative;color:#eef4ff;background:radial-gradient(ellipse 60% 80% at 85% 10%,rgba(120,190,255,.35),transparent 70%),linear-gradient(165deg,#0a2350 0%,#0f4592 55%,#1d78c2 100%);padding-bottom:70px}
+.waves{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:90px;display:block}
+.herogrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:center}
+.heroimg{background:#fff;border-radius:18px;padding:18px;display:grid;place-items:center}.heroimg img{width:100%;max-width:320px;height:auto}
+@media(max-width:860px){.herogrid{grid-template-columns:minmax(0,1fr)}.heroimg{display:none}.navbar{position:static}}
 .bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:14px 0}
 .logo{height:52px;background:#fff;border-radius:12px;padding:6px 10px;display:grid;place-items:center;flex:none}.logo img{height:40px;width:auto;display:block}
-.co b{display:block;font-size:15px}.co span{font-size:13px;color:#a9d6d2}
+.co b{display:block;font-size:15px;color:#fff}.co span{font-size:13px;color:#b7cdf0}
 nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
-nav a{color:#eaf7f5;text-decoration:none;font-size:14px;padding:6px 11px;border-radius:99px;border:1px solid #5fa9a5}
+nav a{color:#eef4ff;text-decoration:none;font-size:14px;padding:6px 11px;border-radius:99px;border:1px solid rgba(255,255,255,.35)}
 nav a:hover{background:rgba(255,255,255,.1)}
 .hero{padding:22px 0 30px}
-.hero small{color:#a9d6d2;font-size:14px}
+.hero small{color:#b7cdf0;font-size:14px}
 h1{font-size:clamp(26px,3.6vw,42px);line-height:1.1;margin:6px 0 12px;text-wrap:balance;font-weight:800;max-width:24ch}
-.lead{max-width:62ch;color:#cfeee9;margin:0 0 20px}
+.lead{max-width:62ch;color:#d6e4fa;margin:0 0 20px}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
-.kpi{background:rgba(255,255,255,.08);border-radius:12px;padding:12px 14px}
-.kpi span{font-size:13px;color:#a9d6d2}.kpi b{display:block;font-size:26px;font-weight:700}.kpi i{font-style:normal;font-size:13px;color:#cfeee9}
-main{display:grid;gap:18px;padding-block:22px 40px}
+.kpi{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px}
+.kpi span{font-size:13px;color:#b7cdf0}.kpi b{display:block;font-size:26px;font-weight:700}.kpi i{font-style:normal;font-size:13px;color:#d6e4fa}
+main{display:grid;gap:18px;padding-block:0 40px;margin-top:-30px;position:relative}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
 .card h2{font-size:21px;margin:0 0 4px;line-height:1.25}
 .card h3{font-size:17px;margin:0 0 4px}
@@ -76,14 +82,18 @@ a:focus-visible{outline:2px solid #f29b38;outline-offset:2px}
 </style>
 </head>
 <body>
-<header class="top">
+<div class="navbar">
  <div class="wrap">
   <div class="bar">
    <div class="logo"><img src="assets/img/logo-h2o-ikon.png" alt="Logo PT H₂O"></div>
    <div class="co"><b>PT H₂O</b><span>Hydrography, Hydrodynamics &amp; Oceanography Consultant</span></div>
    <nav><a href="#layanan">Layanan</a><a href="#proyek">Proyek</a><a href="#tim">Tim</a><a href="#kontak">Kontak</a></nav>
   </div>
-  <div class="hero">
+ </div>
+</div>
+<header class="top">
+ <div class="wrap">
+  <div class="hero herogrid"><div>
    <small>Dashboard perusahaan</small>
    <h1>Kami memodelkan gerak air laut supaya keputusan di pesisir lebih tepat</h1>
    <p class="lead">PT H₂O membuat model komputer untuk arus dan pasang surut: ke mana air laut mengalir, seberapa kencang, dan kapan air naik atau turun. Di halaman ini hanya ada proyek yang benar-benar sudah kami kerjakan.</p>
@@ -93,8 +103,9 @@ a:focus-visible{outline:2px solid #f29b38;outline-offset:2px}
     <div class="kpi"><span>Kotak hitung model</span><b>1.020</b><i>sel aktif di seluruh teluk</i></div>
     <div class="kpi"><span>Titik yang dipantau</span><b>4</b><i>dari mulut sampai teluk dalam</i></div>
    </div>
-  </div>
+  </div><div class="heroimg"><img src="assets/img/logo-h2o.png" alt="Logo PT H₂O"></div></div>
  </div>
+ <svg class="waves" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C240 80 480 0 720 30 S1200 70 1440 25 V90 H0Z" fill="rgba(255,255,255,.12)"/><path d="M0 60 C300 20 520 90 820 55 S1260 30 1440 60 V90 H0Z" fill="var(--bg)"/></svg>
 </header>
 
 <main class="wrap">
