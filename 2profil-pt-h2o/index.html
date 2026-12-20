@@ -82,6 +82,49 @@ footer{padding:0 0 40px;color:var(--muted);font-size:13px}
 .foot a{color:var(--brl)}
 @media(max-width:600px){.foot{grid-template-columns:minmax(0,1fr)}nav{margin-left:0}.dl{grid-template-columns:minmax(0,1fr)}}
 a:focus-visible{outline:2px solid #f29b38;outline-offset:2px}
+
+/* ---- cahaya kursor ---- */
+.glow{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:50;
+ background:radial-gradient(circle,rgba(120,200,255,.22) 0%,rgba(80,170,255,.10) 35%,transparent 70%);mix-blend-mode:screen;opacity:0;transition:opacity .3s;will-change:transform}
+.glow.on{opacity:1}
+.kpi b span{font-size:inherit;color:inherit}
+.card,.svc>div,.mem,.kpi,.steps li,.find li{--x:50%;--y:50%}
+.card,.mem{position:relative}
+.card::after,.mem::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .25s;
+ background:radial-gradient(400px circle at var(--x) var(--y),rgba(21,87,176,.10),transparent 45%)}
+.card:hover::after,.mem:hover::after{opacity:1}
+.svc>div,.mem,.kpi,.steps li,.find li{transition:transform .2s,box-shadow .2s}
+.svc>div:hover,.mem:hover,.steps li:hover,.find li:hover{transform:translateY(-3px);box-shadow:0 10px 24px -12px rgba(21,87,176,.45)}
+.kpi:hover{transform:translateY(-3px);background:rgba(255,255,255,.16)}
+/* ---- gelembung di header ---- */
+.bubbles{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bubbles i{position:absolute;bottom:-40px;border-radius:50%;border:1px solid rgba(200,235,255,.45);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.35),rgba(150,215,255,.06) 60%);animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-620px) translateX(30px);opacity:0}}
+.top>.wrap{z-index:1}
+/* ---- shimmer judul ---- */
+h1 .shine{background:linear-gradient(100deg,#fff 30%,#9fe0ff 50%,#fff 70%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s ease-in-out infinite}
+@keyframes shine{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+/* ---- panel ala slide ---- */
+.tabs{position:sticky;top:76px;z-index:4;display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:0 10px 30px -18px rgba(10,35,80,.5)}
+.tabs button{font:inherit;font-size:15px;font-weight:600;border:0;background:none;color:var(--ink);padding:10px 16px;border-radius:11px;cursor:pointer;min-height:44px;display:inline-flex;gap:8px;align-items:center}
+.tabs button[aria-selected=true]{background:linear-gradient(135deg,#0b4fa8,#1fa3d8);color:#fff;box-shadow:0 6px 16px -8px #0b4fa8}
+.tabs button:not([aria-selected=true]):hover{background:var(--bg)}
+.tabs .nav2{margin-left:auto;display:flex;gap:6px;align-items:center}
+.tabs .nav2 button{width:44px;justify-content:center;padding:0;border:1px solid var(--line)}
+.tabs .cnt{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;padding:0 4px}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:-4px}
+.dots button{width:10px;height:10px;border-radius:99px;border:0;padding:0;background:var(--line);cursor:pointer;transition:width .25s,background .25s}
+.dots button[aria-current=true]{width:28px;background:var(--brl)}
+.panel[hidden]{display:none}
+.panel.in-r{animation:inR .45s cubic-bezier(.2,.7,.2,1)}.panel.in-l{animation:inL .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes inR{from{opacity:0;transform:translateX(40px)}}@keyframes inL{from{opacity:0;transform:translateX(-40px)}}
+.ico{font-size:26px;display:block;margin-bottom:6px}
+.kontak{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px 28px;align-items:center;font-size:15px}
+.kontak img{height:110px;width:auto;background:#fff;border-radius:12px;padding:8px;border:1px solid var(--line)}
+@media(max-width:600px){.kontak{grid-template-columns:minmax(0,1fr)}.tabs{top:0}.tabs button{padding:8px 11px;font-size:14px}}
+@media(max-width:860px){.tabs{top:0}}
+@media(prefers-reduced-motion:reduce){.bubbles,.glow{display:none}h1 .shine{animation:none;color:#fff;background:none}.panel.in-r,.panel.in-l{animation:none}.svc>div,.mem,.kpi,.steps li,.find li{transition:none}}
+@media(hover:none){.glow{display:none}}
 </style>
 </head>
 <body>
@@ -94,17 +137,19 @@ a:focus-visible{outline:2px solid #f29b38;outline-offset:2px}
   </div>
  </div>
 </div>
+<div class="glow" aria-hidden="true"></div>
 <header class="top">
+ <div class="bubbles" aria-hidden="true"></div>
  <div class="wrap">
   <div class="hero herogrid"><div>
    <small>Dashboard perusahaan</small>
-   <h1>Kami memodelkan gerak air laut supaya keputusan di pesisir lebih tepat</h1>
+   <h1>Kami memodelkan <span class="shine">gerak air laut</span> supaya keputusan di pesisir lebih tepat</h1>
    <p class="lead">PT H₂O membuat model komputer untuk arus dan pasang surut: ke mana air laut mengalir, seberapa kencang, dan kapan air naik atau turun. Di halaman ini hanya ada proyek yang benar-benar sudah kami kerjakan.</p>
    <div class="kpis">
-    <div class="kpi"><span>Proyek selesai</span><b>1</b><i>Teluk Ambon, Maluku</i></div>
-    <div class="kpi"><span>Lama simulasi</span><b>15 hari</b><i>14–29 Oktober 2026</i></div>
-    <div class="kpi"><span>Kotak hitung model</span><b>1.020</b><i>sel aktif di seluruh teluk</i></div>
-    <div class="kpi"><span>Titik yang dipantau</span><b>4</b><i>dari mulut sampai teluk dalam</i></div>
+    <div class="kpi"><span>Proyek selesai</span><b data-n="1">1</b><i>Teluk Ambon, Maluku</i></div>
+    <div class="kpi"><span>Lama simulasi</span><b><span data-n="15">15</span> hari</b><i>14–29 Oktober 2026</i></div>
+    <div class="kpi"><span>Kotak hitung model</span><b data-n="1020">1.020</b><i>sel aktif di seluruh teluk</i></div>
+    <div class="kpi"><span>Titik yang dipantau</span><b data-n="4">4</b><i>dari mulut sampai teluk dalam</i></div>
    </div>
   </div><div class="heroimg"><img src="assets/img/logo-h2o.png" alt="Logo PT H₂O"></div></div>
  </div>
@@ -112,20 +157,27 @@ a:focus-visible{outline:2px solid #f29b38;outline-offset:2px}
 </header>
 
 <main class="wrap">
- <section class="card" id="layanan">
+ <div class="tabs" role="tablist" aria-label="Bagian halaman">
+  <button role="tab" id="t-layanan" aria-controls="layanan" aria-selected="true">🧭 Layanan</button>
+  <button role="tab" id="t-proyek" aria-controls="proyek" aria-selected="false">🌊 Proyek</button>
+  <button role="tab" id="t-tim" aria-controls="tim" aria-selected="false">👥 Tim</button>
+  <button role="tab" id="t-kontak" aria-controls="kontak" aria-selected="false">✉️ Kontak</button>
+  <span class="nav2"><span class="cnt" id="cnt">1 / 4</span><button id="prev" aria-label="Panel sebelumnya">←</button><button id="next" aria-label="Panel berikutnya">→</button></span>
+ </div>
+ <section class="card panel" id="layanan" role="tabpanel" aria-labelledby="t-layanan">
   <h2>Layanan kami</h2>
   <p class="sub">Yang bisa kami kerjakan, dijelaskan dengan bahasa sederhana.</p>
   <div class="svc">
-   <div><b>Pemodelan arus dan pasang surut</b><p>Simulasi komputer (Delft3D) untuk melihat arah dan kecepatan arus serta naik-turunnya air laut di teluk, muara, atau pantai.</p></div>
-   <div><b>Validasi dengan data pengamatan</b><p>Hasil model dibandingkan dengan alat ukur pasang surut agar jelas seberapa bisa dipercaya.</p></div>
-   <div><b>Peta kedalaman laut (batimetri)</b><p>Menyusun peta kedalaman dari data survei sebagai dasar model.</p></div>
-   <div><b>Laporan yang mudah dipahami</b><p>Peta dan grafik yang bisa dibaca pengambil keputusan, bukan hanya ahli.</p></div>
+   <div><span class="ico" aria-hidden="true">🌊</span><b>Pemodelan arus dan pasang surut</b><p>Simulasi komputer (Delft3D) untuk melihat arah dan kecepatan arus serta naik-turunnya air laut di teluk, muara, atau pantai.</p></div>
+   <div><span class="ico" aria-hidden="true">📏</span><b>Validasi dengan data pengamatan</b><p>Hasil model dibandingkan dengan alat ukur pasang surut agar jelas seberapa bisa dipercaya.</p></div>
+   <div><span class="ico" aria-hidden="true">🗺️</span><b>Peta kedalaman laut (batimetri)</b><p>Menyusun peta kedalaman dari data survei sebagai dasar model.</p></div>
+   <div><span class="ico" aria-hidden="true">📊</span><b>Laporan yang mudah dipahami</b><p>Peta dan grafik yang bisa dibaca pengambil keputusan, bukan hanya ahli.</p></div>
    <div class="demo"><span><b>Dashboard pemantauan</b><span style="font-size:14px;color:var(--muted)">Contoh tampilan dashboard air buangan tambak Karawang (data simulasi, bukan hasil pengukuran).</span></span>
     <a class="btn" href="https://jabathardipa.github.io/Tugas-Besar-PPLL/dashboard-tambak-karawang/dashboard-tambak-karawang/" target="_blank" rel="noopener">Buka dashboard tambak ↗</a></div>
   </div>
  </section>
 
- <section class="card" id="proyek">
+ <section class="card panel" id="proyek" role="tabpanel" aria-labelledby="t-proyek" hidden>
   <div class="proj-head">
    <div>
     <span class="chip ok">✓ Selesai · Desember 2026</span>
@@ -185,7 +237,7 @@ a:focus-visible{outline:2px solid #f29b38;outline-offset:2px}
   </div>
  </section>
 
- <section class="card" id="tim">
+ <section class="card panel" id="tim" role="tabpanel" aria-labelledby="t-tim" hidden>
   <h2>Tim</h2>
   <p class="sub">Orang di balik PT H₂O.</p>
   <div class="team">
@@ -194,16 +246,55 @@ a:focus-visible{outline:2px solid #f29b38;outline-offset:2px}
    <article class="mem"><img src="assets/img/tim/cattleya.jpg" alt="Foto Cattleya Shelfarasqy V. P." loading="lazy"><h3>Cattleya Shelfarasqy V. P.</h3><p class="role">Ahli Kualitas Air dan Lingkungan</p><p class="nim">NIM 12923111</p></article>
   </div>
  </section>
+
+ <section class="card panel" id="kontak" role="tabpanel" aria-labelledby="t-kontak" hidden>
+  <h2>Kontak</h2>
+  <p class="sub">Hubungi kami untuk diskusi kebutuhan pemodelan pesisir.</p>
+  <div class="kontak"><img src="assets/img/logo-h2o.png" alt="Logo PT H₂O">
+   <div><b>PT H₂O</b><br>Hydrography, Hydrodynamics &amp; Oceanography Consultant<br>Jl. Ganesa No. 10, Bandung 40132<br>Telp. 081234567890 · <a href="mailto:hho@h2o.com">hho@h2o.com</a></div></div>
+ </section>
+ <div class="dots" id="dots" aria-hidden="true"></div>
 </main>
 
-<footer class="wrap" id="kontak">
- <div class="foot">
-  <img src="assets/img/logo-h2o.png" alt="Logo PT H₂O">
-  <div><b>PT H₂O</b><br>Hydrography, Hydrodynamics &amp; Oceanography Consultant<br>Jl. Ganesa No. 10, Bandung 40132<br>Telp. 081234567890 · <a href="mailto:hho@h2o.com">hho@h2o.com</a></div>
- </div>
+<footer class="wrap">
  <p>Gambar dan angka proyek berasal dari hasil model Delft3D-FLOW Teluk Ambon periode 14–29 Oktober 2026 (laporan Tugas Besar OS3013, Jabat Hardipa Berutu, 12923110). Data pengamatan: IOC Sea Level Station Monitoring Facility, stasiun Ambon.</p>
  <p>PT H₂O adalah perusahaan fiktif untuk tugas kuliah; proyek Teluk Ambon di atas adalah pekerjaan nyata.</p>
  <p>© 2026 PT H₂O · Tugas Besar OS3013 Pengantar Pemodelan Lingkungan Laut, Kelompok K01-21</p>
 </footer>
+
+<script>
+{
+const R=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// panel ala slide
+const ids=['layanan','proyek','tim','kontak'];let cur=0;
+const tabs=ids.map(i=>document.getElementById('t-'+i)),pans=ids.map(i=>document.getElementById(i));
+const dots=document.getElementById('dots');dots.innerHTML=ids.map((_,i)=>`<button data-i="${i}"></button>`).join('');
+function go(i,scroll){i=(i+ids.length)%ids.length;const dir=i>=cur?'in-r':'in-l';
+ pans.forEach((p,k)=>{p.hidden=k!==i;p.classList.remove('in-r','in-l')});tabs.forEach((t,k)=>{t.setAttribute('aria-selected',k===i);t.tabIndex=k===i?0:-1});
+ if(i!==cur&&!R)void pans[i].offsetWidth,pans[i].classList.add(dir);
+ [...dots.children].forEach((d,k)=>d.setAttribute('aria-current',k===i));
+ document.getElementById('cnt').textContent=(i+1)+' / '+ids.length;cur=i;
+ if(scroll!==false)history.replaceState(null,'','#'+ids[i]);
+ const tb=document.querySelector('.tabs'),y=pans[i].getBoundingClientRect().top+scrollY-tb.offsetHeight-90;
+ if(scroll!==false&&(scroll||scrollY>y))scrollTo({top:Math.max(0,y),behavior:R?'auto':'smooth'})}
+tabs.forEach((t,k)=>t.onclick=()=>go(k));
+document.getElementById('prev').onclick=()=>go(cur-1);document.getElementById('next').onclick=()=>go(cur+1);
+dots.onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i,true)};
+document.querySelector('.tabs').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go(cur+1);tabs[cur].focus()}if(e.key==='ArrowLeft'){go(cur-1);tabs[cur].focus()}});
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const k=ids.indexOf(a.getAttribute('href').slice(1));if(k>=0){e.preventDefault();go(k,true)}}));
+const h=ids.indexOf(location.hash.slice(1));go(h>=0?h:0,false);
+// cahaya kursor
+const g=document.querySelector('.glow');
+if(!R&&matchMedia('(hover:hover)').matches){addEventListener('pointermove',e=>{g.classList.add('on');g.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;
+ const c=e.target.closest('.card,.mem');if(c){const r=c.getBoundingClientRect();c.style.setProperty('--x',(e.clientX-r.left)+'px');c.style.setProperty('--y',(e.clientY-r.top)+'px')}},{passive:true});
+ document.addEventListener('pointerleave',()=>g.classList.remove('on'))}
+// gelembung
+if(!R){const b=document.querySelector('.bubbles');for(let i=0;i<18;i++){const s=6+Math.random()*22,el=document.createElement('i');
+ el.style.cssText=`left:${Math.random()*100}%;width:${s}px;height:${s}px;animation-duration:${9+Math.random()*12}s;animation-delay:${-Math.random()*20}s`;b.appendChild(el)}}
+// angka KPI naik
+if(!R)document.querySelectorAll('[data-n]').forEach(el=>{const n=+el.dataset.n,t0=performance.now(),d=1400;
+ const f=now=>{const k=Math.min(1,(now-t0)/d),v=Math.round(n*(1-Math.pow(1-k,3)));el.textContent=v.toLocaleString('id-ID');if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
+}
+</script>
 </body>
 </html>
